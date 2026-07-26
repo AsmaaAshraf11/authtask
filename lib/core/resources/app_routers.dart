@@ -1,5 +1,11 @@
 // core/resources/app_routers.dart
 import 'package:authtask/core/di/service_locator.dart';
+import 'package:authtask/features/login/data/repos/login_repo_impl.dart';
+import 'package:authtask/features/login/domain/use_cases/fetch_reset_password_use_case%20.dart';
+import 'package:authtask/features/login/presentation/manger/reset_password_cubit/reset_password_cubit.dart';
+import 'package:authtask/features/login/presentation/views/forget_password_screen.dart';
+import 'package:authtask/features/login/presentation/views/login_screen.dart';
+import 'package:authtask/features/login/presentation/views/reset_password_screen.dart';
 import 'package:authtask/features/register/data/repos/register_repo_impl.dart';
 import 'package:authtask/features/register/domain/use_cases/fetchDataRegister_use_case.dart';
 import 'package:authtask/features/register/presentation/manger/cubit/data_register_cubit.dart';
@@ -24,7 +30,8 @@ class RouteGenerator {
   static Route<dynamic> getRoute(RouteSettings settings) {
     switch (settings.name) {
       
-      
+      case Routes.loginScreen:
+        return MaterialPageRoute(builder: (_) => LoginScreen());
       case Routes.registerScreen:
         return MaterialPageRoute(
           builder:
@@ -36,8 +43,19 @@ class RouteGenerator {
                 child: RegisterScreen(),
               ),
         );
-     
-      
+      case Routes.forgetPasswordScreen:
+        return MaterialPageRoute(builder: (_) => ForgetPasswordScreen());
+      case Routes.resetPasswordScreen:
+        return MaterialPageRoute(
+          builder:
+              (_) => BlocProvider(
+                create:
+                    (context) => ResetPasswordCubit(
+                      FetchResetPasswordUseCase(getIt.get<LoginRepoImpl>()),
+                    ),
+                child: ResetPasswordScreen(),
+              ),
+        );
     
       default:
         return _buildUndefinedRoute();
