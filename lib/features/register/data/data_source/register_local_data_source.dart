@@ -11,7 +11,7 @@ abstract class RegisterLocalDataSource {
 
 class RegisterLocalDataSourceImpl extends RegisterLocalDataSource {
   final ApiService apiService;
-
+  
   RegisterLocalDataSourceImpl(this.apiService);
 
   @override
